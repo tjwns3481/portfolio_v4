@@ -21,6 +21,10 @@ import {
   initProjectsAnimation,
   cleanupProjectsAnimation,
 } from './sections/projects.js'; // @TASK T5.2, T5.3
+import {
+  initContactAnimation,
+  cleanupContactAnimation,
+} from './sections/contact.js'; // @TASK T6.1
 
 // Initialize GSAP animations
 const animations = initAnimations();
@@ -38,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSkillsAnimation(); // @TASK T4.2
   initModal(); // @TASK T5.2
   initProjectsAnimation(); // @TASK T5.3
+  initContactAnimation(); // @TASK T6.1
 });
 
 // Cleanup animations on page unload
@@ -47,4 +52,5 @@ window.addEventListener('beforeunload', () => {
   cleanupAboutAnimation(); // @TASK T3.2
   cleanupSkillsAnimation(); // @TASK T4.2
   cleanupProjectsAnimation(); // @TASK T5.3
+  cleanupContactAnimation(); // @TASK T6.1
 });
