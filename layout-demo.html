@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout System Demo - Portfolio</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    /* Demo visualization styles */
+    .demo-box {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: var(--spacing-lg);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .demo-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      padding: var(--spacing-lg);
+      border-radius: var(--radius-md);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Container Demo -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Container System</h2>
+      <div class="demo-box">
+        <p>.container - 최대 1200px, 자동 중앙 정렬</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid System Demo -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Grid System</h2>
+
+      <h3 class="mb-lg">Card Grid (반응형)</h3>
+      <div class="card-grid mb-xl">
+        <div class="demo-card">
+          <h4>카드 1</h4>
+          <p>모바일: 1열, 태블릿: 2열, 데스크톱: 3열</p>
+        </div>
+        <div class="demo-card">
+          <h4>카드 2</h4>
+          <p>자동으로 반응형 레이아웃</p>
+        </div>
+        <div class="demo-card">
+          <h4>카드 3</h4>
+          <p>gap: 24px (모바일), 32px (태블릿+)</p>
+        </div>
+      </div>
+
+      <h3 class="mb-lg">Custom Grid</h3>
+      <div class="grid grid-cols-1 grid-cols-md-2 grid-cols-lg-4 mb-xl">
+        <div class="demo-card">1열 (모바일)</div>
+        <div class="demo-card">2열 (태블릿)</div>
+        <div class="demo-card">4열 (데스크톱)</div>
+        <div class="demo-card">반응형 Grid</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flexbox System Demo -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Flexbox System</h2>
+
+      <div class="flex flex-wrap justify-between items-center gap-lg mb-lg">
+        <div class="demo-box" style="flex: 1; min-width: 200px;">Flex Item 1</div>
+        <div class="demo-box" style="flex: 1; min-width: 200px;">Flex Item 2</div>
+        <div class="demo-box" style="flex: 1; min-width: 200px;">Flex Item 3</div>
+      </div>
+
+      <div class="flex flex-col flex-md-row justify-center gap-md">
+        <div class="demo-box">모바일: 세로</div>
+        <div class="demo-box">태블릿+: 가로</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Demo -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Navigation Layout</h2>
+
+      <nav class="nav-container" style="border: 2px solid var(--color-border); padding: var(--spacing-md); border-radius: var(--radius-md);">
+        <div class="demo-box" style="display: inline-block; padding: var(--spacing-sm) var(--spacing-md);">Logo</div>
+
+        <button class="hamburger" aria-label="메뉴 열기">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-menu hidden-mobile">
+          <div class="demo-box" style="padding: var(--spacing-sm) var(--spacing-md);">Home</div>
+          <div class="demo-box" style="padding: var(--spacing-sm) var(--spacing-md);">About</div>
+          <div class="demo-box" style="padding: var(--spacing-sm) var(--spacing-md);">Projects</div>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Responsive Utilities Demo -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Responsive Utilities</h2>
+
+      <div class="hidden-mobile demo-box mb-md">
+        .hidden-mobile - 태블릿 이상에서만 보임
+      </div>
+
+      <div class="hidden-desktop demo-box mb-md">
+        .hidden-desktop - 모바일에서만 보임
+      </div>
+
+      <div class="text-center text-md-left demo-box">
+        .text-center .text-md-left - 모바일 중앙, 태블릿+ 왼쪽 정렬
+      </div>
+    </div>
+  </section>
+
+  <!-- Spacing Utilities Demo -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Spacing Utilities</h2>
+
+      <div class="demo-card mb-lg">
+        <p class="mb-md">.mb-md - margin-bottom: 16px</p>
+        <p class="my-lg">.my-lg - margin top/bottom: 24px</p>
+        <p class="mt-xl">.mt-xl - margin-top: 32px</p>
+      </div>
+
+      <div class="demo-card py-xl">
+        .py-xl - padding top/bottom: 32px
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Variants Demo -->
+  <section class="section-hero" style="background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%);">
+    <div class="container">
+      <h2 class="section-title">Section Hero</h2>
+      <div class="demo-box">
+        <p>.section-hero - 최소 높이 100vh, 수직 중앙 정렬</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

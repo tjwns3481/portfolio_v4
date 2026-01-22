@@ -1,0 +1,586 @@
+/* @TASK T1.2 - 반응형 그리드 및 레이아웃 CSS */
+/* @SPEC docs/planning/00-contract.md#css-layout */
+/* @TEST tests/styles/layout.test.js */
+
+/* ============================================
+   CONTAINER SYSTEM
+   ============================================ */
+
+/**
+ * Container
+ * - 콘텐츠의 최대 너비를 제한하고 중앙 정렬
+ * - 모바일 우선 반응형 패딩
+ */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-md); /* 16px */
+  padding-right: var(--spacing-md); /* 16px */
+}
+
+/* Tablet (768px) */
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--spacing-lg); /* 24px */
+    padding-right: var(--spacing-lg); /* 24px */
+  }
+}
+
+/* Desktop (1024px) */
+@media (min-width: 1024px) {
+  .container {
+    padding-left: var(--spacing-xl); /* 32px */
+    padding-right: var(--spacing-xl); /* 32px */
+  }
+}
+
+/**
+ * Container Variants
+ */
+.container-fluid {
+  width: 100%;
+  max-width: 100%;
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+}
+
+.container-narrow {
+  max-width: 800px;
+}
+
+.container-wide {
+  max-width: 1400px;
+}
+
+/* ============================================
+   SECTION LAYOUT
+   ============================================ */
+
+/**
+ * Section
+ * - 페이지의 주요 섹션 (Hero, About, Skills, Projects, Contact)
+ * - 적절한 세로 패딩으로 시각적 구분
+ */
+.section {
+  padding-top: var(--spacing-2xl); /* 48px */
+  padding-bottom: var(--spacing-2xl); /* 48px */
+}
+
+/* Tablet (768px) */
+@media (min-width: 768px) {
+  .section {
+    padding-top: var(--spacing-3xl); /* 64px */
+    padding-bottom: var(--spacing-3xl); /* 64px */
+  }
+}
+
+/* Desktop (1024px) */
+@media (min-width: 1024px) {
+  .section {
+    padding-top: var(--spacing-4xl); /* 96px */
+    padding-bottom: var(--spacing-4xl); /* 96px */
+  }
+}
+
+/**
+ * Section Variants
+ */
+.section-compact {
+  padding-top: var(--spacing-xl); /* 32px */
+  padding-bottom: var(--spacing-xl); /* 32px */
+}
+
+.section-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--spacing-3xl);
+  padding-bottom: var(--spacing-3xl);
+}
+
+/**
+ * Section Title
+ */
+.section-title {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-xl); /* 32px */
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-2xl); /* 48px */
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title {
+    font-size: 3rem;
+  }
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+/* ============================================
+   GRID SYSTEM
+   ============================================ */
+
+/**
+ * Grid
+ * - 기본 CSS Grid 레이아웃
+ * - 반응형 열 구성
+ */
+.grid {
+  display: grid;
+  gap: var(--spacing-lg); /* 24px */
+}
+
+/* Grid Variants - Columns */
+.grid-cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Responsive Grid - Mobile First */
+@media (min-width: 768px) {
+  .grid-cols-md-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-cols-md-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-cols-md-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-cols-lg-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-cols-lg-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-cols-lg-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Grid Gap Variants */
+.grid-gap-sm {
+  gap: var(--spacing-sm); /* 8px */
+}
+
+.grid-gap-md {
+  gap: var(--spacing-md); /* 16px */
+}
+
+.grid-gap-lg {
+  gap: var(--spacing-lg); /* 24px */
+}
+
+.grid-gap-xl {
+  gap: var(--spacing-xl); /* 32px */
+}
+
+/**
+ * Card Grid
+ * - Skills, Projects 섹션에서 사용
+ * - Auto-fit으로 자동 반응형
+ */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg); /* 24px */
+}
+
+/* Mobile (375px+) - 1 column */
+@media (min-width: 375px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet (768px+) - 2 columns */
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl); /* 32px */
+  }
+}
+
+/* Desktop (1024px+) - 3 columns */
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/**
+ * Auto-fit Grid
+ * - 최소/최대 너비를 지정하여 자동으로 열 개수 조정
+ */
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.grid-auto-fill {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* ============================================
+   FLEXBOX SYSTEM
+   ============================================ */
+
+/**
+ * Flex Container
+ */
+.flex {
+  display: flex;
+}
+
+.flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.flex-nowrap {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+/* Flex Direction */
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .flex-md-row {
+    flex-direction: row;
+  }
+}
+
+/* Justify Content */
+.justify-start {
+  justify-content: flex-start;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-around {
+  justify-content: space-around;
+}
+
+/* Align Items */
+.items-start {
+  align-items: flex-start;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.items-stretch {
+  align-items: stretch;
+}
+
+/* Gap */
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+.gap-xl {
+  gap: var(--spacing-xl);
+}
+
+/* ============================================
+   NAVIGATION LAYOUT
+   ============================================ */
+
+/**
+ * Navigation Container
+ * - 모바일: 햄버거 메뉴 (세로 배치)
+ * - 데스크톱: 가로 배치
+ */
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) 0;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+/* Desktop Navigation */
+@media (min-width: 768px) {
+  .nav-menu {
+    flex-direction: row;
+    width: auto;
+    gap: var(--spacing-lg);
+  }
+}
+
+/**
+ * Mobile Navigation
+ * - 기본적으로 숨김
+ * - JavaScript로 토글
+ */
+.nav-mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--color-bg-primary);
+  transform: translateX(-100%);
+  transition: transform var(--duration-normal) var(--ease-smooth);
+  z-index: 1000;
+  padding: var(--spacing-xl);
+}
+
+.nav-mobile.is-open {
+  transform: translateX(0);
+}
+
+@media (min-width: 768px) {
+  .nav-mobile {
+    position: static;
+    transform: none;
+    height: auto;
+    width: auto;
+    background-color: transparent;
+    padding: 0;
+  }
+}
+
+/**
+ * Hamburger Button
+ */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-sm);
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text-primary);
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+@media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+
+/**
+ * Visibility Utilities
+ */
+.hidden-mobile {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hidden-mobile {
+    display: block;
+  }
+}
+
+.hidden-tablet {
+  display: block;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hidden-tablet {
+    display: none;
+  }
+}
+
+.hidden-desktop {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .hidden-desktop {
+    display: none;
+  }
+}
+
+/**
+ * Text Alignment Utilities
+ */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .text-md-center {
+    text-align: center;
+  }
+
+  .text-md-left {
+    text-align: left;
+  }
+}
+
+/* ============================================
+   SPACING UTILITIES
+   ============================================ */
+
+/**
+ * Margin Utilities
+ */
+.mt-0 { margin-top: 0; }
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mt-xl { margin-top: var(--spacing-xl); }
+
+.mb-0 { margin-bottom: 0; }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mb-xl { margin-bottom: var(--spacing-xl); }
+
+.my-0 {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.my-sm {
+  margin-top: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.my-md {
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.my-lg {
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.my-xl {
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+/**
+ * Padding Utilities
+ */
+.pt-0 { padding-top: 0; }
+.pt-sm { padding-top: var(--spacing-sm); }
+.pt-md { padding-top: var(--spacing-md); }
+.pt-lg { padding-top: var(--spacing-lg); }
+.pt-xl { padding-top: var(--spacing-xl); }
+
+.pb-0 { padding-bottom: 0; }
+.pb-sm { padding-bottom: var(--spacing-sm); }
+.pb-md { padding-bottom: var(--spacing-md); }
+.pb-lg { padding-bottom: var(--spacing-lg); }
+.pb-xl { padding-bottom: var(--spacing-xl); }
+
+.py-0 {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.py-sm {
+  padding-top: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+}
+
+.py-md {
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+}
+
+.py-lg {
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+}
+
+.py-xl {
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
