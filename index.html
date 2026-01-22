@@ -47,15 +47,27 @@
   <!-- Main Content -->
   <main id="main">
     <!-- Hero Section -->
+    <!-- @TASK T2.3 - 스크롤 인디케이터 -->
     <section id="hero" aria-label="히어로 섹션">
-      <h1>웹 퍼블리셔 포트폴리오</h1>
+      <h1 class="visually-hidden">웹 퍼블리셔 포트폴리오</h1>
       <div class="hero-content">
-        <p class="greeting">안녕하세요</p>
-        <p class="name">홍길동</p>
-        <p class="title">웹 퍼블리셔</p>
-        <p class="subtitle">4년차 | HTML, CSS, JavaScript</p>
-        <p class="description">사용자 경험을 고려한 인터랙티브 웹을 만듭니다.</p>
-        <a href="#projects" class="cta-button">프로젝트 보기</a>
+        <p class="hero-greeting">안녕하세요</p>
+        <p class="hero-name">홍길동</p>
+        <p class="hero-title">웹 퍼블리셔</p>
+        <p class="hero-subtitle">4년차 | HTML, CSS, JavaScript</p>
+        <p class="hero-description">사용자 경험을 고려한 인터랙티브 웹을 만듭니다.</p>
+        <a href="#projects" class="hero-cta">프로젝트 보기</a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-indicator-icon">
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="22" height="30" rx="11" stroke="currentColor" stroke-width="2"/>
+            <circle class="scroll-wheel" cx="12" cy="10" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="scroll-indicator-text">Scroll</span>
       </div>
     </section>
 
