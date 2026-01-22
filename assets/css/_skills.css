@@ -1,0 +1,182 @@
+/* @TASK T4.1 - Skills 섹션 스타일링 */
+/* @SPEC docs/planning/00-contract.md#skills-section */
+/* @TEST tests/sections/skills.test.js */
+
+/* ===================================
+   Skills Section
+   =================================== */
+
+#skills {
+  padding: var(--spacing-4xl) var(--spacing-md);
+  background-color: var(--color-bg-primary);
+}
+
+/* Skills Content Container */
+.skills-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+}
+
+/* Skill Category Card */
+.skill-category {
+  background: var(--color-bg-secondary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: transform var(--duration-normal) var(--ease-smooth),
+              box-shadow var(--duration-normal) var(--ease-smooth);
+}
+
+.skill-category:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-category h3 {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Skill List */
+.skill-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.skill-list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Skill Name */
+.skill-name {
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  display: block;
+}
+
+/* Skill Progress Bar */
+.skill-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-level {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent) 0%,
+    var(--color-accent-hover) 100%
+  );
+  border-radius: var(--radius-full);
+  transition: width 1s var(--ease-smooth);
+  position: relative;
+}
+
+/* Shimmer effect on skill-level */
+.skill-level::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) {
+  #skills {
+    padding: var(--spacing-4xl) var(--spacing-xl);
+  }
+
+  .skills-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 1024px) {
+  .skills-content {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .skill-category {
+    padding: var(--spacing-lg);
+  }
+
+  .skill-category h3 {
+    font-size: 1.125rem;
+  }
+}
+
+/* Large Desktop: Enhanced spacing */
+@media (min-width: 1280px) {
+  .skills-content {
+    max-width: 1400px;
+  }
+}
+
+/* ===================================
+   Accessibility & Dark Mode
+   =================================== */
+
+/* Focus visible for keyboard navigation */
+.skill-category:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .skill-category {
+    transition: none;
+  }
+
+  .skill-level {
+    transition: none;
+  }
+
+  .skill-level::after {
+    animation: none;
+  }
+}
