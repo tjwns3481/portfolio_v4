@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAP 애니메이션 데모</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 100px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 15px 40px;
+      margin: 10px;
+      background: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-cta:hover {
+      transform: scale(1.05);
+    }
+
+    .features {
+      background: white;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 60px;
+      color: #333;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: #f8f9fa;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #667eea;
+    }
+
+    .feature-description {
+      color: #666;
+    }
+
+    .parallax-section {
+      background: #2c3e50;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .parallax-bg {
+      position: absolute;
+      top: -50%;
+      left: 0;
+      width: 100%;
+      height: 200%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      opacity: 0.3;
+    }
+
+    .parallax-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .scroll-reveal-section {
+      background: #ecf0f1;
+    }
+
+    .scroll-card {
+      background: white;
+      padding: 60px;
+      border-radius: 20px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .demo-info {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">GSAP 애니메이션 데모</h1>
+      <p class="hero-subtitle">스크롤을 내려 다양한 애니메이션 효과를 확인하세요</p>
+      <div>
+        <a href="#features" class="hero-cta">기능 보기</a>
+        <a href="#parallax" class="hero-cta">패럴랙스 체험</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">주요 기능</h2>
+      <div class="demo-info">
+        <strong>💡 Stagger Animation:</strong> 카드들이 순차적으로 나타납니다
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3 class="feature-title">fadeInUp</h3>
+          <p class="feature-description">아래에서 위로 올라오며 나타나는 효과</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⬅️</div>
+          <h3 class="feature-title">fadeInLeft</h3>
+          <p class="feature-description">왼쪽에서 나타나는 효과</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">➡️</div>
+          <h3 class="feature-title">fadeInRight</h3>
+          <p class="feature-description">오른쪽에서 나타나는 효과</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3 class="feature-title">scrollReveal</h3>
+          <p class="feature-description">스크롤 시 요소가 나타나는 효과</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3 class="feature-title">parallax</h3>
+          <p class="feature-description">패럴랙스 스크롤 효과</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">♿</div>
+          <h3 class="feature-title">접근성</h3>
+          <p class="feature-description">prefers-reduced-motion 대응</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parallax Section -->
+  <section id="parallax" class="parallax-section">
+    <div class="parallax-bg"></div>
+    <div class="parallax-content">
+      <div class="container">
+        <h2 class="section-title">패럴랙스 효과</h2>
+        <div class="demo-info" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4); color: white;">
+          <strong>✨ Parallax:</strong> 배경이 스크롤과 다른 속도로 움직입니다
+        </div>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 40px auto;">
+          스크롤을 천천히 움직여보세요. 배경 레이어가 컨텐츠와 다른 속도로 움직이는 것을 확인할 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll Reveal Section -->
+  <section class="scroll-reveal-section">
+    <div class="container">
+      <h2 class="section-title">스크롤 리빌 효과</h2>
+      <div class="demo-info">
+        <strong>🔍 ScrollTrigger:</strong> 각 카드가 뷰포트에 들어올 때 나타납니다
+      </div>
+
+      <div class="scroll-card scroll-reveal-item">
+        <h3 style="font-size: 2rem; margin-bottom: 20px; color: #667eea;">첫 번째 카드</h3>
+        <p style="font-size: 1.1rem; color: #666;">
+          이 카드는 스크롤 시 나타납니다. ScrollTrigger를 사용하여
+          뷰포트에 들어오는 시점을 감지합니다.
+        </p>
+      </div>
+
+      <div class="scroll-card scroll-reveal-item">
+        <h3 style="font-size: 2rem; margin-bottom: 20px; color: #667eea;">두 번째 카드</h3>
+        <p style="font-size: 1.1rem; color: #666;">
+          각 카드는 독립적으로 애니메이션됩니다.
+          스크롤을 위아래로 움직여보세요.
+        </p>
+      </div>
+
+      <div class="scroll-card scroll-reveal-item">
+        <h3 style="font-size: 2rem; margin-bottom: 20px; color: #667eea;">세 번째 카드</h3>
+        <p style="font-size: 1.1rem; color: #666;">
+          toggleActions 옵션으로 스크롤 방향에 따라
+          애니메이션을 제어할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="scroll-card scroll-reveal-item">
+        <h3 style="font-size: 2rem; margin-bottom: 20px; color: #667eea;">네 번째 카드</h3>
+        <p style="font-size: 1.1rem; color: #666;">
+          prefers-reduced-motion이 활성화되면
+          모든 애니메이션이 자동으로 비활성화됩니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import {
+      fadeInUp,
+      staggerFadeIn,
+      scrollReveal,
+      parallax
+    } from '../assets/js/animations/gsap-animations.js';
+
+    // Hero section animations
+    fadeInUp('.hero-title', {
+      duration: 1.2,
+      distance: 80
+    });
+
+    fadeInUp('.hero-subtitle', {
+      duration: 1.0,
+      distance: 60,
+      delay: 0.3
+    });
+
+    staggerFadeIn('.hero-cta', {
+      stagger: 0.15,
+      delay: 0.6
+    });
+
+    // Features section - stagger animation
+    staggerFadeIn('.feature-card', {
+      distance: 60,
+      stagger: 0.15,
+      delay: 0.2
+    });
+
+    // Parallax effect
+    parallax('.parallax-bg', {
+      distance: -150,
+      scrub: true
+    });
+
+    // Scroll reveal items
+    scrollReveal('.scroll-reveal-item', {
+      distance: 80,
+      start: 'top 80%',
+      toggleActions: 'play none none reverse'
+    });
+
+    // Section titles scroll reveal
+    scrollReveal('.section-title', {
+      distance: 60,
+      start: 'top 85%'
+    });
+
+    console.log('GSAP Demo initialized');
+  </script>
+</body>
+</html>
