@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography & Components Demo</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .demo-section {
+      margin-bottom: 64px;
+    }
+    .demo-grid {
+      display: grid;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .demo-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .demo-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Typography Demo -->
+    <section class="demo-section">
+      <h1>Typography System Demo</h1>
+      <p class="text-muted">타이포그래피 계층 및 스타일 시연</p>
+
+      <div class="demo-grid">
+        <div>
+          <h1>Heading 1 - 48px</h1>
+          <h2>Heading 2 - 36px</h2>
+          <h3>Heading 3 - 30px</h3>
+          <h4>Heading 4 - 24px</h4>
+          <h5>Heading 5 - 20px</h5>
+          <h6>Heading 6 - 18px</h6>
+        </div>
+
+        <div>
+          <p class="text-large">Large text - 20px</p>
+          <p>Regular text - 16px (base)</p>
+          <p class="text-small">Small text - 14px</p>
+          <p class="text-muted">Muted text - secondary color</p>
+          <p class="text-accent">Accent text - accent color</p>
+        </div>
+
+        <div>
+          <p>
+            This is a paragraph with <a href="#">a link</a> inside.
+            Links have hover effects and proper focus states.
+          </p>
+          <p>
+            <a href="#" class="link">This is a link with underline style</a>
+          </p>
+        </div>
+
+        <div>
+          <ul>
+            <li>Unordered list item 1</li>
+            <li>Unordered list item 2</li>
+            <li>Unordered list item 3</li>
+          </ul>
+
+          <ol>
+            <li>Ordered list item 1</li>
+            <li>Ordered list item 2</li>
+            <li>Ordered list item 3</li>
+          </ol>
+        </div>
+
+        <div>
+          <blockquote>
+            This is a blockquote. It has a left border and different background color.
+          </blockquote>
+        </div>
+
+        <div>
+          <p>Inline code: <code>const x = 10;</code></p>
+          <pre><code>// Code block
+function example() {
+  console.log('Hello World');
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Button Components Demo -->
+    <section class="demo-section">
+      <h2>Button Components</h2>
+      <p class="text-muted">버튼 변형 및 크기 시연 (최소 44x44px 터치 타겟)</p>
+
+      <h3>Primary Buttons</h3>
+      <div class="demo-buttons">
+        <button class="btn btn-primary btn-sm">Small Primary</button>
+        <button class="btn btn-primary">Regular Primary</button>
+        <button class="btn btn-primary btn-lg">Large Primary</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+      </div>
+
+      <h3>Secondary Buttons</h3>
+      <div class="demo-buttons">
+        <button class="btn btn-secondary btn-sm">Small Secondary</button>
+        <button class="btn btn-secondary">Regular Secondary</button>
+        <button class="btn btn-secondary btn-lg">Large Secondary</button>
+      </div>
+
+      <h3>Ghost Buttons</h3>
+      <div class="demo-buttons">
+        <button class="btn btn-ghost btn-sm">Small Ghost</button>
+        <button class="btn btn-ghost">Regular Ghost</button>
+        <button class="btn btn-ghost btn-lg">Large Ghost</button>
+      </div>
+
+      <h3>Button with Icons</h3>
+      <div class="demo-buttons">
+        <button class="btn btn-primary">
+          <span>←</span>
+          Previous
+        </button>
+        <button class="btn btn-primary">
+          Next
+          <span>→</span>
+        </button>
+        <button class="btn btn-secondary">
+          <span class="spinner spinner-sm"></span>
+          Loading...
+        </button>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Card Components Demo -->
+    <section class="demo-section">
+      <h2>Card Components</h2>
+      <p class="text-muted">카드 변형 및 구조 시연</p>
+
+      <div class="demo-cards">
+        <!-- Basic Card -->
+        <div class="card">
+          <h3 class="card-title">Basic Card</h3>
+          <p class="card-text">
+            This is a basic card with title and text. Cards provide a clean container for content.
+          </p>
+        </div>
+
+        <!-- Card with hover effect -->
+        <div class="card card-hover">
+          <h3 class="card-title">Hover Card</h3>
+          <p class="card-text">
+            Hover over this card to see the lift effect. Great for clickable items.
+          </p>
+        </div>
+
+        <!-- Card with header/body/footer -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Card with Structure</h3>
+          </div>
+          <div class="card-body">
+            <p class="card-text">
+              This card has a header, body, and footer sections.
+            </p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary btn-sm">Action</button>
+            <button class="btn btn-ghost btn-sm">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Card with badge -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+            <h3 class="card-title" style="margin: 0;">Card with Badge</h3>
+            <span class="badge">New</span>
+          </div>
+          <p class="card-text">
+            Cards can contain badges and other components.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Navigation Components Demo -->
+    <section class="demo-section">
+      <h2>Navigation Components</h2>
+      <p class="text-muted">네비게이션 스타일 시연</p>
+
+      <h3>Horizontal Navigation</h3>
+      <nav class="nav">
+        <a href="#" class="nav-item nav-item-active">Home</a>
+        <a href="#" class="nav-item">About</a>
+        <a href="#" class="nav-item">Projects</a>
+        <a href="#" class="nav-item">Contact</a>
+      </nav>
+
+      <h3>Vertical Navigation</h3>
+      <nav class="nav nav-vertical" style="max-width: 300px;">
+        <a href="#" class="nav-item nav-item-active">Dashboard</a>
+        <a href="#" class="nav-item">Settings</a>
+        <a href="#" class="nav-item">Profile</a>
+        <a href="#" class="nav-item">Logout</a>
+      </nav>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Other Components Demo -->
+    <section class="demo-section">
+      <h2>Other Components</h2>
+
+      <h3>Badges</h3>
+      <div style="display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap;">
+        <span class="badge">Primary</span>
+        <span class="badge badge-secondary">Secondary</span>
+        <span class="badge badge-outline">Outline</span>
+      </div>
+
+      <h3>Input Fields</h3>
+      <div style="max-width: 400px; margin-bottom: 32px;">
+        <input type="text" class="input" placeholder="Regular input">
+        <br><br>
+        <input type="text" class="input input-error" placeholder="Error input" value="Invalid value">
+        <br><br>
+        <input type="text" class="input input-success" placeholder="Success input" value="Valid value">
+        <br><br>
+        <input type="text" class="input" placeholder="Disabled input" disabled>
+      </div>
+
+      <h3>Alerts</h3>
+      <div style="max-width: 600px;">
+        <div class="alert alert-info">
+          This is an info alert. It provides general information.
+        </div>
+        <div class="alert alert-success">
+          This is a success alert. The operation completed successfully.
+        </div>
+        <div class="alert alert-warning">
+          This is a warning alert. Please be careful.
+        </div>
+        <div class="alert alert-error">
+          This is an error alert. Something went wrong.
+        </div>
+      </div>
+
+      <h3>Loading Spinners</h3>
+      <div style="display: flex; gap: 24px; align-items: center; margin-bottom: 32px;">
+        <span class="spinner spinner-sm"></span>
+        <span class="spinner"></span>
+        <span class="spinner spinner-lg"></span>
+      </div>
+
+      <h3>Dividers</h3>
+      <div>
+        <p>Content above divider</p>
+        <hr class="divider">
+        <p>Content below divider</p>
+      </div>
+
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <p style="margin: 0;">Left content</p>
+        <div class="divider-vertical"></div>
+        <p style="margin: 0;">Right content</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

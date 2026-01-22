@@ -2,7 +2,8 @@
 /* @SPEC docs/planning/00-contract.md#utility-classes */
 
 /* Visually hidden (for accessibility) */
-.sr-only {
+.sr-only,
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -12,6 +13,26 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--color-primary, #000);
+  color: var(--color-text-inverse, #fff);
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid var(--color-focus, #4a90e2);
+  outline-offset: 2px;
 }
 
 /* Container */

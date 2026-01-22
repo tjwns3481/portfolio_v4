@@ -10,9 +10,16 @@
 /* Utilities */
 @import './_utilities.css';
 
+/* Layout */
+@import './_layout.css';
+
+/* Typography */
+@import './_typography.css';
+
+/* Components */
+@import './_components.css';
+
 /* Google Fonts - Pretendard */
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
-
-/* Components (추후 추가) */
 
 /* Sections (추후 추가) */
