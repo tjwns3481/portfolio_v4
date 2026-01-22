@@ -8,6 +8,10 @@ import {
   initScrollIndicator,
   cleanupScrollIndicator,
 } from './sections/hero.js';
+import {
+  initAboutAnimation,
+  cleanupAboutAnimation,
+} from './sections/about.js'; // @TASK T3.2
 
 // Initialize GSAP animations
 const animations = initAnimations();
@@ -21,10 +25,12 @@ window.animations = animations;
 document.addEventListener('DOMContentLoaded', () => {
   initHeroAnimation();
   initScrollIndicator(); // @TASK T2.3
+  initAboutAnimation(); // @TASK T3.2
 });
 
 // Cleanup animations on page unload
 window.addEventListener('beforeunload', () => {
   cleanupHeroAnimation();
   cleanupScrollIndicator(); // @TASK T2.3
+  cleanupAboutAnimation(); // @TASK T3.2
 });
