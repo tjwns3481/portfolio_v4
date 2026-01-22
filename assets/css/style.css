@@ -26,3 +26,7 @@
 @import './_hero.css';
 @import './_about.css';
 @import './_skills.css';
+@import './_projects.css';
+
+/* Modal */
+@import './_modal.css';

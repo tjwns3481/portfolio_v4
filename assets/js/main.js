@@ -16,6 +16,11 @@ import {
   initSkillsAnimation,
   cleanupSkillsAnimation,
 } from './sections/skills.js'; // @TASK T4.2
+import {
+  initModal,
+  initProjectsAnimation,
+  cleanupProjectsAnimation,
+} from './sections/projects.js'; // @TASK T5.2, T5.3
 
 // Initialize GSAP animations
 const animations = initAnimations();
@@ -31,6 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollIndicator(); // @TASK T2.3
   initAboutAnimation(); // @TASK T3.2
   initSkillsAnimation(); // @TASK T4.2
+  initModal(); // @TASK T5.2
+  initProjectsAnimation(); // @TASK T5.3
 });
 
 // Cleanup animations on page unload
@@ -39,4 +46,5 @@ window.addEventListener('beforeunload', () => {
   cleanupScrollIndicator(); // @TASK T2.3
   cleanupAboutAnimation(); // @TASK T3.2
   cleanupSkillsAnimation(); // @TASK T4.2
+  cleanupProjectsAnimation(); // @TASK T5.3
 });
