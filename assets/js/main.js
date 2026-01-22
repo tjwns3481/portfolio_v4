@@ -2,6 +2,12 @@
 // @SPEC docs/planning/00-contract.md
 
 import { initAnimations } from './animations/gsap-animations.js';
+import {
+  initHeroAnimation,
+  cleanupHeroAnimation,
+  initScrollIndicator,
+  cleanupScrollIndicator,
+} from './sections/hero.js';
 
 // Initialize GSAP animations
 const animations = initAnimations();
@@ -11,9 +17,14 @@ console.log('Portfolio initialized');
 // Export animations for global access
 window.animations = animations;
 
-// Example usage (will be replaced with actual implementation):
-// document.addEventListener('DOMContentLoaded', () => {
-//   animations.fadeInUp('.hero-title', { duration: 1.2 });
-//   animations.staggerFadeIn('.feature-card', { stagger: 0.2 });
-//   animations.scrollReveal('.section');
-// });
+// Initialize hero section animations on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', () => {
+  initHeroAnimation();
+  initScrollIndicator(); // @TASK T2.3
+});
+
+// Cleanup animations on page unload
+window.addEventListener('beforeunload', () => {
+  cleanupHeroAnimation();
+  cleanupScrollIndicator(); // @TASK T2.3
+});

@@ -1,0 +1,370 @@
+/* @TASK T2.1 - 히어로 섹션 스타일링 */
+/* @SPEC docs/planning/00-contract.md#hero-section */
+/* @TEST tests/sections/hero.test.js */
+
+/* ===========================
+   Hero Section
+   =========================== */
+
+/* 히어로 섹션 - 전체 화면 높이 */
+#hero {
+  /* Layout */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  height: 100vh;
+  padding: var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+
+  /* Background - 그라데이션 및 패턴 */
+  background-color: var(--color-bg-primary);
+  background-image:
+    linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 50%, #f0f0f0 100%),
+    radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.05) 0%, transparent 50%);
+  background-size: 100% 100%, 800px 800px, 600px 600px;
+  background-position: center, left center, right bottom;
+  background-repeat: no-repeat;
+}
+
+/* 히어로 콘텐츠 컨테이너 */
+.hero-content {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+  z-index: 1;
+
+  /* Spacing */
+  gap: var(--spacing-md);
+}
+
+/* ===========================
+   Typography
+   =========================== */
+
+/* 인사말 */
+.hero-greeting {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+  margin: 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* 이름 - 가장 큰 제목 */
+.hero-name {
+  font-size: 3rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* 이름 글자 애니메이션용 */
+.hero-name-letter {
+  display: inline-block;
+  /* GSAP will animate this */
+}
+
+/* 직함 */
+.hero-title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* 부제목 */
+.hero-subtitle {
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* 설명 */
+.hero-description {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+  margin: var(--spacing-md) 0;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+/* ===========================
+   CTA Button
+   =========================== */
+
+.hero-cta {
+  /* Display & Box Model */
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-xl);
+  margin-top: var(--spacing-lg);
+
+  /* Typography */
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+
+  /* Colors */
+  color: #FFFFFF;
+  background-color: var(--color-accent);
+
+  /* Border & Radius */
+  border: none;
+  border-radius: var(--radius-full);
+
+  /* Effects */
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+
+  /* Animation */
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.hero-cta:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.hero-cta:focus,
+.hero-cta:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.hero-cta:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+
+/* Tablet (768px 이상) */
+@media (min-width: 768px) {
+  #hero {
+    padding: var(--spacing-xl);
+  }
+
+  .hero-content {
+    gap: var(--spacing-lg);
+  }
+
+  .hero-greeting {
+    font-size: 1.25rem;
+  }
+
+  .hero-name {
+    font-size: 4.5rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+  }
+
+  .hero-cta {
+    font-size: 1.125rem;
+    padding: var(--spacing-lg) var(--spacing-2xl);
+  }
+}
+
+/* Desktop (1024px 이상) */
+@media (min-width: 1024px) {
+  #hero {
+    padding: var(--spacing-2xl);
+  }
+
+  .hero-content {
+    gap: var(--spacing-xl);
+  }
+
+  .hero-greeting {
+    font-size: 1.5rem;
+  }
+
+  .hero-name {
+    font-size: 6rem;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+  }
+
+  .hero-description {
+    font-size: 1.375rem;
+  }
+
+  .hero-cta {
+    font-size: 1.25rem;
+  }
+}
+
+/* ===========================
+   Animation (Optional)
+   =========================== */
+
+/* Hero content fade-in animation */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content {
+  animation: heroFadeIn var(--duration-slow) var(--ease-smooth);
+}
+
+/* ===========================
+   Scroll Indicator
+   @TASK T2.3
+   =========================== */
+
+.scroll-indicator {
+  /* Position */
+  position: absolute;
+  bottom: var(--spacing-xl);
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  /* Z-index */
+  z-index: 2;
+
+  /* Cursor */
+  cursor: pointer;
+
+  /* Animation */
+  animation: scrollBounce 2s ease-in-out infinite;
+  transition: opacity var(--duration-normal) var(--ease-smooth);
+}
+
+.scroll-indicator-icon {
+  /* Size */
+  width: 24px;
+  height: 32px;
+
+  /* Color */
+  color: var(--color-text-secondary);
+
+  /* Transition */
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+
+.scroll-indicator:hover .scroll-indicator-icon {
+  color: var(--color-accent);
+}
+
+/* Mouse wheel animation */
+.scroll-wheel {
+  animation: scrollWheel 2s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.3;
+  }
+}
+
+.scroll-indicator-text {
+  /* Typography */
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  /* Color */
+  color: var(--color-text-secondary);
+
+  /* Transition */
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+
+.scroll-indicator:hover .scroll-indicator-text {
+  color: var(--color-accent);
+}
+
+/* Bounce animation */
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 10px);
+  }
+}
+
+/* Hide when scrolled */
+.scroll-indicator.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-content {
+    animation: none;
+  }
+
+  .hero-cta {
+    transition: none;
+  }
+
+  .hero-cta:hover {
+    transform: none;
+  }
+
+  .scroll-indicator {
+    animation: none;
+  }
+
+  .scroll-wheel {
+    animation: none;
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% {
+      transform: translate(-50%, 0);
+    }
+  }
+}
